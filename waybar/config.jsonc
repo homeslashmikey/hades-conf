@@ -1,0 +1,69 @@
+// -*- mode: jsonc -*-
+{
+    "layer": "top", 
+    "position": "bottom", 
+    "height": 26,    
+    // "width": 1280, // Waybar width
+    "spacing": 5, // Gaps between modules (4px)
+    // Choose the order of the modules
+    "modules-left": [
+        "sway/workspaces",
+        "sway/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "power-profiles-daemon",
+        "wireplumber",
+        "network",
+        "battery",
+        "cpu",
+        "memory",
+        "custom/power"
+    ],
+    "custom/power": {
+        "format": "〈 <span color='#d70a53'>PWR</span> ",
+        "on-click": "wlogout"
+    },
+    "clock": {
+        // "timezone": "America/New_York",
+        "format-alt": "〉 <span color='#d70a53'>{:%Y-%m-%d}</span> 〈",
+        "format": "〉 <span color='#d70a53'>{:%H:%M}</span> 〈"
+    },
+    "cpu": {
+        "format": "〈 CPU <span color='#d70a53'>{usage}%</span>",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "〈 MEM <span color='#d70a53'>{}%</span>"
+    },
+    "battery": {
+        "format": "〈 BAT <span color='#d70a53'>{capacity}%</span>",
+        "format-charging": "〈 CHRG <span color='#d70a53'>{capacity}%</span>"
+    },
+    "power-profiles-daemon": {
+      "format": "{icon}",
+      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+      "tooltip": true,
+      "format-icons": {
+        "default": "",
+        "performance": "  <span color='#d70a53'>PER</span>",
+        "balanced": "  <span color='#d70a53'>BAL</span>",
+        "power-saver": "  <span color='#d70a53'>LPM</span>"
+      }
+    },
+    "network": {
+        // "interface": "wlp2*", // (Optional) To force the use of this interface
+        "format-wifi": "〈 WLAN <span color='#d70a53'>UP</span>",
+        "format-ethernet": "〈 {ifname} <span color='#d70a53'>UP</span>",
+        "format-linked": "〈 {ifname} <span color='#d70a53'>NO_IP</span>",
+        "format-disconnected": "NET <span color='#d70a53'>DOWN</span>"
+    },
+    "wireplumber": {
+        // "scroll-step": 1, // %, can be a float
+        "format": "〈 VOL <span color='#d70a53'>{volume}%</span>",
+        "on-click": "helvum"
+    },
+}
+}
